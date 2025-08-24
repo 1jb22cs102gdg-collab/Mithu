@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Mithu ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@400;700&family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #ffb7d5 0%, #ffdfd3 25%, #fec8d8 50%, #ffdfd3 75%, #ffb7d5 100%);
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* Enhanced Heart Animations */
+        .heart {
+            position: fixed;
+            background: #ff6b6b;
+            display: inline-block;
+            height: 20px;
+            width: 20px;
+            transform: rotate(-45deg);
+            animation: float 8s ease-in-out infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart:before, .heart:after {
+            content: "";
+            background: #ff6b6b;
+            border-radius: 50%;
+            height: 20px;
+            position: absolute;
+            width: 20px;
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 10px;
+            top: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) rotate(-45deg) scale(1);
+                opacity: 0.7;
+            }
+            25% { 
+                transform: translateY(-20px) rotate(-30deg) scale(1.1);
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-40px) rotate(-60deg) scale(0.9);
+                opacity: 0.8;
+            }
+            75% { 
+                transform: translateY(-20px) rotate(-15deg) scale(1.05);
+                opacity: 0.9;
+            }
+        }
+
+        /* Sparkle Animations */
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 3s ease-in-out infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                opacity: 0; 
+                transform: translateY(0) rotate(0deg) scale(0.5);
+            }
+            25% { 
+                opacity: 1; 
+                transform: translateY(-10px) rotate(90deg) scale(1.2);
+            }
+            50% { 
+                opacity: 0.8; 
+                transform: translateY(-20px) rotate(180deg) scale(0.8);
+            }
+            75% { 
+                opacity: 0.6; 
+                transform: translateY(-10px) rotate(270deg) scale(1.1);
+            }
+        }
+
+        /* Enhanced Title Glow */
+        .title-glow {
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.7),
+                        0 0 40px rgba(255, 105, 180, 0.5),
+                        0 0 60px rgba(255, 105, 180, 0.3);
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(255, 105, 180, 0.7),
+                            0 0 40px rgba(255, 105, 180, 0.5),
+                            0 0 60px rgba(255, 105, 180, 0.3);
+            }
+            50% { 
+                text-shadow: 0 0 30px rgba(255, 105, 180, 0.9),
+                            0 0 60px rgba(255, 105, 180, 0.7),
+                            0 0 90px rgba(255, 105, 180, 0.5);
+            }
+        }
+
+        /* Card Animations */
+        .compliment-card {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 240, 245, 0.95) 100%);
+            backdrop-filter: blur(15px);
+            border: 3px solid rgba(255, 182, 193, 0.4);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.2);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .compliment-card:hover {
+            transform: translateY(-5px) rotate(1deg) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Button Animations */
+        .generate-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.6);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0) scale(1);
+        }
+
+        .love-counter {
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.3), rgba(255, 182, 193, 0.3));
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.2);
+            max-width: 350px;
+            width: 100%;
+            border: 2px solid rgba(255, 105, 180, 0.2);
+            margin: 1rem 0;
+        }
+
+        .love-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { 
+                transform: scale(1);
+                text-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+            }
+            15% { 
+                transform: scale(1.1);
+                text-shadow: 0 0 25px rgba(255, 107, 107, 0.7);
+            }
+            30% { 
+                transform: scale(1);
+                text-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+            }
+            45% { 
+                transform: scale(1.08);
+                text-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
+            }
+            60% { 
+                transform: scale(1);
+                text-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+            
+            .content-wrapper {
+                gap: 1rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            
+            .name-container h2 {
+                font-size: 3rem !important;
+            }
+            
+            .nickname-display p {
+                font-size: 1.5rem !important;
+            }
+            
+            .compliment-card {
+                padding: 1.5rem !important;
+                margin: 0.5rem 0 !important;
+            }
+            
+            #compliment {
+                font-size: 1.25rem !important;
+                min-height: 100px !important;
+            }
+            
+            .love-counter {
+                padding: 0.8rem 1rem;
+                max-width: 300px;
+            }
+            
+            .love-number {
+                font-size: 1.3rem;
+            }
+            
+            .generate-btn {
+                padding: 0.75rem 1.5rem !important;
+                font-size: 1rem !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem !important;
+            }
+            
+            .name-container h2 {
+                font-size: 2.5rem !important;
+            }
+            
+            .name-container span {
+                font-size: 2rem !important;
+            }
+            
+            .nickname-display {
+                padding: 0.5rem 1rem;
+            }
+            
+            .nickname-display p {
+                font-size: 1.25rem !important;
+            }
+            
+            .compliment-card {
+                padding: 1rem !important;
+                border-radius: 15px !important;
+            }
+            
+            #compliment {
+                font-size: 1.1rem !important;
+                min-height: 90px !important;
+                line-height: 1.4 !important;
+            }
+            
+            .love-counter {
+                padding: 0.6rem 0.8rem;
+                max-width: 280px;
+            }
+            
+            .love-number {
+                font-size: 1.1rem;
+            }
+            
+            .love-label {
+                font-size: 0.9rem !important;
+            }
+            
+            .love-subtext {
+                font-size: 0.8rem !important;
+            }
+            
+            .generate-btn {
+                padding: 0.6rem 1.2rem !important;
+                font-size: 0.9rem !important;
+            }
+            
+            footer p {
+                font-size: 0.9rem !important;
+            }
+        }
+
+        /* Scrollable content */
+        .scroll-container {
+            width: 100%;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 1rem 0;
+        }
+
+        /* Ensure proper spacing */
+        .spacer {
+            flex: 1;
+            min-height: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating elements container -->
+    <div id="floating-elements"></div>
+
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="text-center">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-pink-600 mb-3 md:mb-4 title-glow font-pacifico">
+                    For My Beautiful
+                </h1>
+                
+                <div class="name-container mb-2 md:mb-3">
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-red-400 font-dancing animate-bounce">
+                        Nisha
+                    </h2>
+                    <span class="text-2xl md:text-3xl lg:text-4xl text-red-400 animate-pulse">❤️</span>
+                </div>
+                
+                <div class="nickname-display inline-block mb-3 md:mb-4">
+                    <p class="text-xl md:text-2xl lg:text-3xl text-pink-600 font-dancing font-bold">My Sweet Mithu</p>
+                </div>
+                
+                <!-- Love Counter -->
+                <div class="love-counter">
+                    <p class="love-label text-sm md:text-base text-pink-700 font-comfortaa mb-2">Minutes I've Loved You</p>
+                    <div class="love-number" id="loveCounter">10,781,280</div>
+                    <p class="love-subtext text-xs md:text-sm text-pink-600 mt-1">and growing every minute ❤️</p>
+                </div>
+            </div>
+
+            <div class="compliment-card p-4 md:p-6 lg:p-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-3 md:mb-4 bg-gradient-to-r from-pink-400 to-red-400 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+                        <span class="text-2xl md:text-3xl text-white">💖</span>
+                    </div>
+                    <p id="nickname" class="text-lg md:text-xl lg:text-2xl text-pink-600 font-dancing font-bold mb-2">
+                        My Sweet Mithu
+                    </p>
+                    <p id="compliment" class="text-base md:text-lg lg:text-xl text-gray-800 font-comfortaa leading-relaxed mb-3 md:mb-4 min-h-[80px] md:min-h-[100px] flex items-center justify-center">
+                        Your smile lights up my world like nothing else can...
+                    </p>
+                    <button onclick="generateCompliment()" class="generate-btn text-white font-bold py-2 md:py-3 px-4 md:px-6 rounded-full text-sm md:text-base font-comfortaa w-full max-w-xs mx-auto">
+                        💕 Another Sweet Compliment
+                    </button>
+                </div>
+            </div>
+
+            <div class="spacer"></div>
+
+            <div class="text-center text-pink-600 text-xs md:text-sm max-w-md px-2">
+                <p class="mb-1">Made with endless love and admiration ❤️</p>
+                <p class="text-base md:text-lg font-dancing font-bold">For My Beautiful Mithu</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // All compliments in English
+        const compliments = [
+            "Your smile is like sunshine that brightens even the darkest days, my sweet Mithu.",
+            "Your kindness touches everyone around you in the most beautiful way, my dear Nishu.",
+            "You have the most beautiful heart that radiates pure love and warmth, my precious Jannu.",
+            "Your laughter is the most melodious music my ears have ever heard, my beloved Dhruvathare.",
+            "Your eyes sparkle with the wisdom and beauty of a thousand stars, my Alagana Penne.",
+            "Your presence makes every moment feel magical and special, my Cutiee.",
+            "You have this incredible ability to make everyone feel loved and valued, my Cutoo.",
+            "Your inner beauty shines brighter than the most brilliant diamond, my Mudduu.",
+            "Your compassion and empathy make you truly one of a kind, my Kannaa.",
+            "You have the most adorable way of making ordinary moments extraordinary, my SweetHeart.",
+            "Your gentle soul makes the world a better place just by being in it, my Sowbhagyavathi.",
+            "You're like a beautiful flower that blooms with grace and elegance, my Bangara.",
+            "Your positive energy is contagious and lifts everyone's spirits, my beautiful Mithu.",
+            "You have the most wonderful way of seeing the good in everything, my dear Nishu.",
+            "Your thoughtfulness shows in every little thing you do, my precious Jannu.",
+            "You're a beautiful masterpiece painted with love and kindness, my beloved Dhruvathare.",
+            "Your strength and resilience inspire everyone around you, my Alagana Penne.",
+            "You have the most precious heart that's full of love and care, my Cutiee.",
+            "Your intelligence and wisdom make you incredibly captivating, my Cutoo.",
+            "You're like a warm hug on a cold day - comforting and wonderful, my Mudduu.",
+            "Your creativity and imagination know no bounds, my Kannaa.",
+            "You have the most graceful presence that commands respect and admiration, my SweetHeart.",
+            "Your sincerity and honesty are your most beautiful qualities, my Sowbhagyavathi.",
+            "You're a beautiful soul with a heart of pure gold, my Bangara."
+        ];
+
+        const nicknames = [
+            "Mithu", "Nishu", "Jannu", "Dhruvathare", "Alagana Penne", 
+            "Cutiee", "Cutoo", "Mudduu", "Kannaa", "SweetHeart", 
+            "Sowbhagyavathi", "Bangara"
+        ];
+
+        let loveCount = 10781280; // Starting from 10,781,280 minutes
+        let minuteInterval;
+
+        // Format number with commas
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        // Update love counter every minute
+        function updateLoveCounter() {
+            loveCount += 1;
+            const counter = document.getElementById('loveCounter');
+            counter.textContent = formatNumber(loveCount);
+            
+            // Enhanced heartbeat effect
+            counter.style.animation = 'none';
+            setTimeout(() => {
+                counter.style.animation = 'heartbeat 1.2s ease-in-out infinite';
+            }, 10);
+        }
+
+        // Create floating elements
+        function createFloatingElements() {
+            const container = document.getElementById('floating-elements');
+            
+            // Hearts
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.opacity = Math.random() * 0.6 + 0.3;
+                heart.style.transform = `scale(${Math.random() * 0.8 + 0.4})`;
+                container.appendChild(heart);
+            }
+
+            // Sparkles
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.style.animationDelay = Math.random() * 6 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Generate random compliment with nickname
+        function generateCompliment() {
+            const complimentElement = document.getElementById('compliment');
+            const nicknameElement = document.getElementById('nickname');
+            const randomIndex = Math.floor(Math.random() * compliments.length);
+            const randomNicknameIndex = Math.floor(Math.random() * nicknames.length);
+            
+            const complimentText = compliments[randomIndex];
+            const randomNickname = nicknames[randomNicknameIndex];
+            
+            // Enhanced fade effect
+            complimentElement.style.transition = 'all 0.5s ease';
+            complimentElement.style.opacity = '0';
+            complimentElement.style.transform = 'translateY(10px) scale(0.95)';
+            
+            nicknameElement.style.transition = 'all 0.5s ease';
+            nicknameElement.style.opacity = '0';
+            nicknameElement.style.transform = 'translateY(5px) scale(0.95)';
+            
+            setTimeout(() => {
+                nicknameElement.textContent = `My Sweet ${randomNickname}`;
+                complimentElement.textContent = complimentText;
+                
+                complimentElement.style.opacity = '1';
+                complimentElement.style.transform = 'translateY(0) scale(1)';
+                nicknameElement.style.opacity = '1';
+                nicknameElement.style.transform = 'translateY(0) scale(1)';
+                
+                // Add heart animation to the card
+                const card = document.querySelector('.compliment-card');
+                card.style.animation = 'pulse 0.6s ease';
+                setTimeout(() => {
+                    card.style.animation = '';
+                }, 600);
+                
+            }, 300);
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingElements();
+            
+            // Initialize love counter display
+            document.getElementById('loveCounter').textContent = formatNumber(loveCount);
+            
+            // Start love counter to update every minute (60000 milliseconds)
+            minuteInterval = setInterval(updateLoveCounter, 60000);
+            
+            // Generate first compliment after a short delay
+            setTimeout(generateCompliment, 500);
+            
+            // Auto-generate new compliment every 25 seconds
+            setInterval(generateCompliment, 25000);
+        });
+
+        // Clean up intervals when page is closed
+        window.addEventListener('beforeunload', function() {
+            clearInterval(minuteInterval);
+        });
+
+        // Ensure proper scrolling on mobile
+        document.addEventListener('touchmove', function(e) {
+            // Allow natural scrolling
+        }, { passive: true });
+    </script>
+</body>
+</html>
